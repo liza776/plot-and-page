@@ -450,7 +450,7 @@ def _flatten_names(value):
 def load_movie_data():
     cols_base = ["id", "title", "genres", "keywords", "cast", "director", "year", "source", "rating", "votes"]
     global_df = pd.DataFrame(columns=cols_base)
-    global_path = get_path("movie_dataset.csv") if os.path.exists(get_path("movie_dataset.csv")) else get_path("tmdb_5000_movies.csv")
+    global_path = get_path("movie_dataset.csv.gz") if os.path.exists(get_path("movie_dataset.csv.gz")) else get_path("tmdb_5000_movies.csv")
     if os.path.exists(global_path):
         raw_global = pd.read_csv(global_path, low_memory=False)
         raw_global = raw_global.loc[:, ~raw_global.columns.str.startswith("Unnamed")].copy()
